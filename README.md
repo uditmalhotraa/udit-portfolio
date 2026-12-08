@@ -1,0 +1,29 @@
+# Udit Malhotra’s book site
+
+A React and Vite site for *Terror 2016*. Book content, chronology, and regional purchase links live in `src/features/book/`.
+
+## Local setup
+
+Use Node.js 22.12 or newer. If you use Node.js 20, use version 20.19 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run lint` to check the JavaScript. Use `npm run build` to generate `dist/` with the homepage already rendered in `index.html`, then `npm run preview` to serve that build locally.
+
+## Smoke tests
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The tests build the site, serve it on port 4173, and stub the country lookup. They cover the homepage with JavaScript disabled, the keyboard skip link, legal routes, regional purchase links, and chronology on wide screens.
+
+## Deployment
+
+The [Vite workflow](.github/workflows/main.yml) runs on pushes to `main`. It installs from the lockfile, checks the JavaScript, builds `dist/`, and publishes that build to the root of the `gh-pages` branch. The deploy step writes `uditmalhotra.in` to `CNAME` on that branch so GitHub Pages keeps the custom domain after each publish. The build also copies `public/CNAME` for manual publishing with `npm run deploy`.
+
+Production builds include a Content Security Policy that allows the site's own assets and the country lookup at `ipapi.co`. Framing restrictions require an HTTP response header, which needs a host or proxy that supports custom headers.

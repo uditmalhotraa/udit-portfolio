@@ -1,7 +1,7 @@
-import ReactDOM from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-import { HashRouter } from "react-router-dom";
+import { HashRouter, parsePath } from "react-router-dom";
 
 // Fonts
 import "@fontsource/archivo-narrow/400.css";
@@ -12,18 +12,19 @@ import "@fontsource/newsreader/500.css";
 
 import "@fontsource/courier-prime/400.css";
 
-import "@fontsource/eb-garamond/400.css";
-import "@fontsource/eb-garamond/500.css";
-import "@fontsource/eb-garamond/600.css";
-import "@fontsource/eb-garamond/700.css";
-
-import "@fontsource/protest-guerrilla/400.css";
-
 import "@fontsource/stardos-stencil/400.css";
 import "@fontsource/stardos-stencil/700.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const { pathname = "/" } = parsePath(window.location.hash.slice(1));
+const app = (
   <HashRouter>
     <App />
-  </HashRouter>,
+  </HashRouter>
 );
+
+if (pathname === "/" && root.hasChildNodes()) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

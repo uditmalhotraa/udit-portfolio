@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import chronology from "../data/chronology.json";
+import chronology from "./chronology.json";
 
 const STAMP_W = "md:w-[170px]";
 
@@ -11,20 +11,30 @@ export const Chronology = () => {
     const items = itemRefs.current.filter(Boolean);
     if (!items.length || typeof IntersectionObserver === "undefined") return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          )[0];
-        if (visible) setActiveIndex(Number(visible.target.dataset.index));
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
+    const updateActiveItem = (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setActiveIndex(Number(visible.target.dataset.index));
+    };
 
-    items.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let observer;
+    const observeItems = () => {
+      observer?.disconnect();
+      // IntersectionObserver resolves percentage margins against viewport width.
+      const inset = Math.floor(document.documentElement.clientHeight * 0.45);
+      observer = new IntersectionObserver(updateActiveItem, {
+        rootMargin: `-${inset}px 0px -${inset}px 0px`,
+      });
+      items.forEach((item) => observer.observe(item));
+    };
+
+    observeItems();
+    window.addEventListener("resize", observeItems);
+    return () => {
+      window.removeEventListener("resize", observeItems);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -35,7 +45,9 @@ export const Chronology = () => {
           <li
             key={entry.id}
             data-index={index}
-            ref={(el) => (itemRefs.current[index] = el)}
+            ref={(el) => {
+              itemRefs.current[index] = el;
+            }}
             className={`relative flex flex-col md:flex-row md:items-baseline gap-1 md:gap-6 border-l pl-5 md:pl-6 pb-8 last:pb-1 transition-colors duration-500 motion-reduce:transition-none ${
               isActive
                 ? "border-brass-dark"

@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import social from "../data/social.json";
 
-import IconInstagram from "../assets/IconInstagram";
-import IconLinkedin from "../assets/IconLinkedin";
+import IconInstagram from "./icons/IconInstagram";
+import IconLinkedin from "./icons/IconLinkedin";
 
 export const Footer = () => {
   const [socialData] = useState(social);
@@ -26,10 +25,7 @@ export const Footer = () => {
   return (
     <>
       <div className="flex flex-col w-full">
-        <motion.div
-          layout={false}
-          className="flex flex-row justify-center gap-4 flex-wrap w-full h-auto mb-10"
-        >
+        <div className="flex flex-row justify-center gap-4 flex-wrap w-full h-auto mb-10">
           {socialData.map((socialData) => (
             <a
               tabIndex={0}
@@ -42,7 +38,7 @@ export const Footer = () => {
               {getSocialLogo(socialData.name)}
             </a>
           ))}
-        </motion.div>
+        </div>
         <div className="flex flex-col justify-center lg:flex-row lg:gap-x-5 gap-y-3 w-full h-auto mb-5">
           <Link
             to="/terms-and-conditions"

@@ -8,7 +8,7 @@ const brass = { DEFAULT: "#B4813A", dark: "#C79A50" }; // links, CTAs, chips
 const rule = { DEFAULT: "#B9B0A0", dark: "#3A423A" }; // hairlines
 
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     colors: {
       transparent: "transparent",
@@ -27,7 +27,6 @@ export default {
 
     fontFamily: {
       display: ['"Archivo Narrow"', "system-ui", "sans-serif"],
-      title: ['"Protest Guerrilla"', "sans-serif"],
       stencil: ["Stardos Stencil", "serif"],
       body: ['"Newsreader"', "Georgia", "serif"], // prose
       mono: ['"Courier Prime"', "ui-monospace", "monospace"], // labels, dates, prices
@@ -59,18 +58,6 @@ export default {
         rim: "rgba(35, 40, 34, 0.14) 0px -3px 7px",
         "neo-light": "16px 16px 30px #D6D0C1, -16px -16px 30px #FBF7EE",
         "neo-dark": "16px 16px 32px #0F120E, -16px -16px 32px #232A24",
-      },
-      backgroundImage: {
-        uditPic: "url('../src/assets/UditPic.webp')",
-      },
-      keyframes: {
-        "spin-once": {
-          "0%": { transform: "rotate(0deg)", opacity: "0.4" },
-          "100%": { transform: "rotate(360deg)", opacity: "1" },
-        },
-      },
-      animation: {
-        "spin-once": "spin-once 2s ease-in-out",
       },
     },
   },
