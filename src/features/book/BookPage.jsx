@@ -6,7 +6,7 @@ import { BookPurchase } from "./BookPurchase";
 import { BookSection } from "./BookSection";
 import { Chronology } from "./Chronology";
 import book from "./book.json";
-import { useUserCountry } from "./useUserCountry";
+import { useIndiaTimeZone } from "./useIndiaTimeZone";
 
 const jsonLd = (b) => ({
   "@context": "https://schema.org",
@@ -35,9 +35,9 @@ const jsonLd = (b) => ({
 
 export const BookPage = () => {
   const contentRef = useRef(null);
-  const detectedIndia = useUserCountry();
+  const indiaTimeZone = useIndiaTimeZone();
   const [selectedStorefront, setSelectedStorefront] = useState(null);
-  const storefront = selectedStorefront ?? (detectedIndia ? "IN" : "US");
+  const storefront = selectedStorefront ?? (indiaTimeZone ? "IN" : "US");
   const featured = book[0];
 
   return (

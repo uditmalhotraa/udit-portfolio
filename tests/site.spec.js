@@ -1,35 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const countryEndpoint = "https://ipapi.co/country/";
-const fallbackEndpoint = "https://ipapi.co/json/";
-
 test.use({ timezoneId: "America/New_York" });
-
-function mockCountry(page, countryCode, status = 200) {
-  return page.route(countryEndpoint, (route) =>
-    route.fulfill({
-      status,
-      headers: { "access-control-allow-origin": "*" },
-      contentType: "text/plain",
-      body: countryCode,
-    }),
-  );
-}
-
-function mockFallbackCountry(page, status, countryCode) {
-  return page.route(fallbackEndpoint, (route) =>
-    route.fulfill({
-      status,
-      headers: { "access-control-allow-origin": "*" },
-      json: { country_code: countryCode },
-    }),
-  );
-}
-
-test.beforeEach(async ({ page }) => {
-  await mockCountry(page, "US");
-  await mockFallbackCountry(page, 503);
-});
 
 test.describe("prerendered homepage", () => {
   test.use({ javaScriptEnabled: false });
@@ -88,77 +59,65 @@ const worldwide = {
   price: "$6.49",
 };
 
-for (const [name, country, status, offers] of [
-  ["India", "IN", 200, india],
-  ["United States", "US", 200, worldwide],
-  ["lookup failure", "IN", 503, worldwide],
+for (const [timezoneId, storefront, offers] of [
+  ["Asia/Kolkata", "IN", india],
+  ["America/New_York", "US", worldwide],
 ]) {
-  test(`purchase links and mobile price for ${name}`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await mockCountry(page, country, status);
-    const lookup = page.waitForResponse(countryEndpoint);
-    await page.goto("/");
-    expect((await lookup).status()).toBe(status);
+  test.describe(timezoneId, () => {
+    test.use({ timezoneId });
 
-    const dropdown = page.getByRole("banner").getByRole("combobox", { name: "Amazon storefront" });
-    await expect(dropdown).toHaveValue(offers === india ? "IN" : "US");
-    await expect(page.getByRole("link", { name: /^Get eBook/ })).toHaveAttribute("href", offers.ebook);
-    await expect(page.getByRole("link", { name: /^Get Paperback/ })).toHaveAttribute("href", offers.paperback);
-    const mobileLink = page.getByRole("link", { name: /^Get the book @/i });
-    await expect(mobileLink).toBeVisible();
-    await expect(mobileLink).toHaveAttribute("href", offers.paperback);
-    await expect(mobileLink).toContainText(offers.price);
+    test("sets the storefront and mobile price without a third-party request", async ({ page, baseURL }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const externalRequests = [];
+      page.on("request", (request) => {
+        if (new URL(request.url()).origin !== new URL(baseURL).origin) {
+          externalRequests.push(request.url());
+        }
+      });
+      await page.goto("/");
+
+      const dropdown = page.getByRole("banner").getByRole("combobox", { name: "Amazon storefront" });
+      await expect(dropdown).toHaveValue(storefront);
+      await expect(page.getByRole("link", { name: /^Get eBook/ })).toHaveAttribute("href", offers.ebook);
+      await expect(page.getByRole("link", { name: /^Get Paperback/ })).toHaveAttribute("href", offers.paperback);
+      const mobileLink = page.getByRole("link", { name: /^Get the book @/i });
+      await expect(mobileLink).toBeVisible();
+      await expect(mobileLink).toHaveAttribute("href", offers.paperback);
+      await expect(mobileLink).toContainText(offers.price);
+      expect(externalRequests).toEqual([]);
+    });
   });
 }
-
-test("India is selected using the JSON lookup when the country endpoint is blocked", async ({ page }) => {
-  await mockCountry(page, "", 403);
-  await mockFallbackCountry(page, 200, "IN");
-  await page.goto("/");
-  await expect(page.getByRole("combobox", { name: "Amazon storefront" })).toHaveValue("IN");
-  await expect(page.getByRole("link", { name: /^Get eBook/ })).toContainText("₹149");
-  await expect(page.getByRole("link", { name: /^Get Paperback/ })).toHaveAttribute("href", india.paperback);
-});
 
 test.describe("buyers using an India time zone", () => {
   test.use({ timezoneId: "Asia/Kolkata" });
 
-  test("India stays selected when both IP lookups are blocked", async ({ page }) => {
-    await mockCountry(page, "", 403);
+  test("India is selected without replacing the prerendered homepage", async ({ page }) => {
     await page.addInitScript(() => {
       document.addEventListener("readystatechange", () => {
         window.prerenderedMain = document.querySelector("main");
       }, { once: true });
     });
-    const fallback = page.waitForResponse(fallbackEndpoint);
     await page.goto("/");
-    expect((await fallback).status()).toBe(503);
     await expect(page.getByRole("combobox", { name: "Amazon storefront" })).toHaveValue("IN");
     await expect(page.getByRole("link", { name: /^Get eBook/ })).toHaveAttribute("href", india.ebook);
     expect(await page.evaluate(() => window.prerenderedMain === document.querySelector("main"))).toBe(true);
-  });
-
-  test("a successful IP lookup takes precedence over the device time zone", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("combobox", { name: "Amazon storefront" })).toHaveValue("US");
-    await expect(page.getByRole("link", { name: /^Get Paperback/ })).toHaveAttribute("href", worldwide.paperback);
   });
 });
 
 test("the header dropdown updates prices and links for both formats and the mobile buy bar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await mockCountry(page, "IN");
   await page.goto("/");
   const dropdown = page.getByRole("banner").getByRole("combobox", { name: "Amazon storefront" });
   const ebook = page.getByRole("link", { name: /^Get eBook/ });
   const paperback = page.getByRole("link", { name: /^Get Paperback/ });
   const mobileLink = page.getByRole("link", { name: /^Get the book @/i });
   await expect(dropdown.getByRole("option")).toHaveText(["IN", "US"]);
-  await expect(dropdown).toHaveValue("IN");
+  await expect(dropdown).toHaveValue("US");
 
   for (const [storefront, offers, ebookPrice] of [
-    ["US", worldwide, "$3.99"],
     ["IN", india, "₹149"],
+    ["US", worldwide, "$3.99"],
   ]) {
     await dropdown.selectOption(storefront);
     await expect(ebook).toHaveAttribute("href", offers.ebook);

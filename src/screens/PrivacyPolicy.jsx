@@ -2,7 +2,7 @@ import { LegalPageLayout } from "../components/LegalPageLayout";
 
 export const PrivacyPolicy = () => {
   return (
-    <LegalPageLayout title="Privacy Policy" lastUpdated="8 Dec 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="9 Dec 2026">
       <p className="text-gray-700 leading-relaxed mb-6 text-ink-dark">
         We respect your privacy. This Privacy Policy explains how{" "}
         <span className="font-semibold">uditmalhotra.in</span> (“we,” “our,”
@@ -39,11 +39,9 @@ export const PrivacyPolicy = () => {
       </p>
 
       <p className="text-gray-700 mb-6 text-ink-dark">
-        When you open the book page, your browser contacts ipapi.co. The service
-        receives your IP address. We use only the country code from its
-        response to select the initial Amazon storefront. If the lookup is
-        unavailable, your browser’s time zone can help select a default. You
-        can change the storefront using the IN / US menu in the header.
+        The book page uses your browser’s time zone to select the initial
+        Amazon storefront. This happens on your device. You can change the
+        storefront using the IN / US menu in the header.
       </p>
 
       {/* Section 2 */}

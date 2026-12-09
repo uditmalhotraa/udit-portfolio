@@ -26,4 +26,4 @@ The tests build the site, serve it on port 4173, and stub the country lookup. Th
 
 The [Vite workflow](.github/workflows/main.yml) runs on pushes to `main`. It installs from the lockfile, checks the JavaScript, builds `dist/`, and publishes that build to the root of the `gh-pages` branch. The deploy step writes `uditmalhotra.in` to `CNAME` on that branch so GitHub Pages keeps the custom domain after each publish. The build also copies `public/CNAME` for manual publishing with `npm run deploy`.
 
-Production builds include a Content Security Policy that allows the site's own assets and the country lookup at `ipapi.co`. Framing restrictions require an HTTP response header, which needs a host or proxy that supports custom headers.
+Production builds include a Content Security Policy that allows the site's own assets and connections to the same origin. The storefront default is selected locally from the browser's time zone. Framing restrictions require an HTTP response header, which needs a host or proxy that supports custom headers.
