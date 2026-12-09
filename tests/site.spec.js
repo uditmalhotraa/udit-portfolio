@@ -129,12 +129,53 @@ test("the header dropdown updates prices and links for both formats and the mobi
   }
 });
 
+test("the brass sweep passes across the photo once and respects reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const sweep = page.locator("[data-hero-sweep]");
+  const opacity = () => sweep.evaluate(element => Number(getComputedStyle(element).opacity));
+  await expect(sweep).not.toHaveCSS("background-image", "none");
+  await expect.poll(opacity, { intervals: [50] }).toBeGreaterThan(0.4);
+  await expect.poll(opacity).toBe(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(sweep).toHaveCSS("opacity", "0");
+  await expect(sweep).toHaveCSS("transform", "none");
+});
+
+test("only manual storefront changes animate the updated prices", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const dropdown = page.getByRole("combobox", { name: "Amazon storefront" });
+  const prices = page.locator("[data-storefront-price]");
+  const readTransforms = () => prices.evaluateAll(elements =>
+    elements.map(element => getComputedStyle(element).transform),
+  );
+  await expect(dropdown).toHaveValue("US");
+  expect(await readTransforms()).toEqual(["none", "none", "none"]);
+
+  await dropdown.selectOption("IN");
+  await expect(prices).toHaveText(["₹149", "₹499", "₹499"]);
+  await expect.poll(async () => (await readTransforms()).every(value => value !== "none"), {
+    intervals: [25],
+  }).toBe(true);
+  await expect.poll(readTransforms).toEqual(["none", "none", "none"]);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await dropdown.selectOption("US");
+  await expect(prices).toHaveText(["$3.99", "$6.49", "$6.49"]);
+  expect(await readTransforms()).toEqual(["none", "none", "none"]);
+});
+
 for (const [width, height] of [[320, 720], [390, 844], [1440, 900]]) {
   test(`the title overlap and header spacing are correct at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const hero = page.getByRole("region", { name: "Terror 2016" });
-    const photo = await hero.getByRole("img").boundingBox();
+    const photo = await hero.getByRole("img").locator("..").boundingBox();
     const tile = await hero.getByRole("heading", { level: 1 }).locator("..").boundingBox();
     const banner = page.getByRole("banner");
     const header = await banner.boundingBox();
@@ -154,13 +195,20 @@ for (const [width, height] of [[320, 720], [390, 844], [1440, 900]]) {
       parseFloat(getComputedStyle(select.parentElement, "::before").height),
     );
     expect(visibleDropdownHeight).toBe(width >= 1024 ? 48 : 36);
+    await storefront.focus();
+    await expect(storefront).toHaveCSS("outline-style", "none");
+    const focusOutline = await storefront.evaluate((select) => {
+      const frame = getComputedStyle(select.parentElement, "::before");
+      return [frame.outlineStyle, frame.outlineWidth, frame.outlineColor];
+    });
+    expect(focusOutline).toEqual(["solid", "2px", "rgb(199, 154, 80)"]);
     await expect(banner).toHaveCSS("background-color", "rgb(31, 36, 32)");
     await expect(storefront).toHaveCSS("font-size", "16px");
     await expect(page.getByText("ISBN: 979-8895418277", { exact: true })).toHaveCSS("font-size", "13px");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     if (width >= 1024) {
-      const purchase = await page.getByRole("region", { name: "Get the Book" }).boundingBox();
+      const purchase = await page.getByRole("region", { name: "Get the Book" }).locator("..").boundingBox();
       expect(tile.y).toBeCloseTo(purchase.y);
     }
   });
@@ -181,4 +229,107 @@ test("the timeline highlights entries on a wide screen and after a height resize
   await page.setViewportSize({ width: 1600, height: 460 });
   await centerEntry(entries.nth(1));
   await expect(entries.nth(1)).toHaveClass(/\bborder-brass-dark\b/);
+});
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`the chronology line follows scroll in both directions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    const line = page.locator("[data-chronology-progress]");
+    await expect(line).toHaveCSS("visibility", "visible");
+    const progress = () => line.evaluate((element) =>
+      element.getBoundingClientRect().height / element.offsetHeight,
+    );
+
+    await expect.poll(progress).toBeCloseTo(0);
+    const start = await line.evaluate((element) =>
+      Math.max(0, element.parentElement.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.75),
+    );
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), start + 24);
+    await expect.poll(progress).toBeGreaterThan(0);
+    expect(await progress()).toBeLessThan(1);
+
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect.poll(progress).toBeCloseTo(1);
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect.poll(progress).toBeCloseTo(0);
+  });
+}
+
+test("reduced motion clears decorative animation while keeping the chronology readable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const line = page.locator("[data-chronology-progress]");
+  const chronology = page.getByRole("region", { name: "Chronology" });
+  await expect(line).toHaveCSS("visibility", "hidden");
+  await expect(chronology.getByRole("listitem").first()).toBeVisible();
+  await expect(page.getByText("LATEST RELEASE")).toHaveCSS("transform", "none");
+  await expect(page.locator("[data-hero-image]")).toHaveCSS("transform", "none");
+  await expect(chronology).toHaveCSS("opacity", "1");
+  await expect(chronology).toHaveCSS("transform", "none");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(line).toHaveCSS("visibility", "visible");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(line).toHaveCSS("visibility", "hidden");
+  await expect(chronology).toHaveCSS("transform", "none");
+});
+
+test("the About card enters, fades out at the top, and returns when scrolling back", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+
+  const card = page.getByRole("region", { name: "About" });
+  const frame = card.locator("..");
+  const offset = () => card.evaluate(element =>
+    element.getBoundingClientRect().top - element.parentElement.getBoundingClientRect().top,
+  );
+  const opacity = () => card.evaluate(element => Number(getComputedStyle(element).opacity));
+  const scroll = (edge, viewportFraction) => frame.evaluate((element, { edge, viewportFraction }) => {
+    const position = element.getBoundingClientRect()[edge] + window.scrollY;
+    window.scrollTo({ top: position - window.innerHeight * viewportFraction, behavior: "instant" });
+  }, { edge, viewportFraction });
+
+  await scroll("top", 0.85);
+  await expect.poll(offset).toBeGreaterThan(10);
+  await expect.poll(opacity).toBeLessThan(0.8);
+
+  await scroll("top", 0.45);
+  await expect(card).toHaveCSS("opacity", "1");
+  await expect.poll(offset).toBeCloseTo(0);
+
+  await scroll("bottom", 0.17);
+  await expect.poll(offset).toBeLessThan(-15);
+  await expect.poll(opacity).toBeLessThan(0.7);
+
+  await scroll("top", 0.45);
+  await expect(card).toHaveCSS("opacity", "1");
+  await expect.poll(offset).toBeCloseTo(0);
+
+  await scroll("top", 0.85);
+  await expect.poll(offset).toBeGreaterThan(10);
+});
+
+test("the mobile purchase link responds to touch and clears feedback when a swipe cancels the press", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const buy = page.getByRole("link", { name: /^Get the book @/i });
+  const touch = { pointerType: "touch", isPrimary: true };
+
+  await buy.dispatchEvent("pointerdown", touch);
+  await expect(buy).toHaveCSS("transform", "matrix(0.98, 0, 0, 0.98, 0, 0)");
+  await buy.dispatchEvent("pointercancel", touch);
+  await expect(buy).toHaveCSS("transform", "none");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await buy.dispatchEvent("pointerdown", touch);
+  await expect(buy).toHaveCSS("background-color", "rgb(180, 129, 58)");
+  await expect(buy).toHaveCSS("transform", "none");
 });

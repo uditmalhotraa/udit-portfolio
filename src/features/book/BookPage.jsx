@@ -63,12 +63,12 @@ export const BookPage = () => {
 
       <div className="relative flex flex-col w-full bg-surface-dark">
         <Header>
-          <div className="relative isolate shrink-0 before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-1.5 before:-z-10 before:rounded-lg before:border before:border-[#667563] before:bg-panel-dark hover:before:border-field-dark lg:before:inset-y-0">
+          <div className="relative isolate shrink-0 before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-1.5 before:-z-10 before:rounded-lg before:border before:border-[#667563] before:bg-panel-dark hover:before:border-field-dark focus-within:before:outline focus-within:before:outline-2 focus-within:before:outline-brass-dark lg:before:inset-y-0">
             <select
               aria-label="Amazon storefront"
               value={storefront}
               onChange={(event) => setSelectedStorefront(event.target.value)}
-              className="h-12 w-[4.5rem] cursor-pointer appearance-none rounded-lg border border-transparent bg-transparent pl-3 pr-8 font-mono text-base font-bold text-ink-dark [color-scheme:dark] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-dark lg:w-20"
+              className="h-12 w-[4.5rem] cursor-pointer appearance-none rounded-lg border border-transparent bg-transparent pl-3 pr-8 font-mono text-base font-bold text-ink-dark [color-scheme:dark] focus:[outline:none] lg:w-20"
             >
               <option value="IN">IN</option>
               <option value="US">US</option>
@@ -100,9 +100,12 @@ export const BookPage = () => {
             tagline={featured.tagline || "Inspired by the Pathankot airbase attack"}
           />
 
-          <div className="flex flex-col w-full min-w-0 gap-12 mt-3 md:mt-0">
+          <div className="flex flex-col w-full min-w-0 gap-12 mt-0">
             <div className="flex flex-col w-full gap-8">
-              <BookPurchase isIndia={storefront === "IN"} />
+              <BookPurchase
+                isIndia={storefront === "IN"}
+                animatePriceChange={selectedStorefront !== null}
+              />
 
               <BookSection title="About" id="about-heading">
                 <div className="flex flex-col mb-6 border-t border-rule-dark mt-1 pt-5">
