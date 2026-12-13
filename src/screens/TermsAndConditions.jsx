@@ -4,9 +4,9 @@ export const TermsAndConditions = () => {
   return (
     <LegalPageLayout title="Terms & Conditions" lastUpdated="19 Sep 2026">
       <p className="text-gray-700 leading-relaxed mb-6 text-ink-dark">
-        Welcome to <span className="font-semibold">uditmalhotra.in</span>{" "}
+        Welcome to <span className="font-semibold">uditmalhotra.com</span>{" "}
         (“we,” “our,” “us”). By accessing or using{" "}
-        <span className="font-semibold">uditmalhotra.in</span>, you agree to
+        <span className="font-semibold">uditmalhotra.com</span>, you agree to
         these Terms & Conditions. Please read them carefully. If you do not
         agree, please do not use the website.
       </p>
@@ -136,7 +136,7 @@ export const TermsAndConditions = () => {
         <br />
         📩 <span className="font-semibold">uditmalhotra05@gmail.com</span>
         <br />
-        🌐 <span className="font-semibold">uditmalhotra.in</span>
+        🌐 <span className="font-semibold">uditmalhotra.com</span>
       </p>
     </LegalPageLayout>
   );
