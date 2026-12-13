@@ -15,10 +15,10 @@ const jsonLd = (b) => ({
   author: {
     "@type": "Person",
     name: "Udit Malhotra",
-    url: "https://uditmalhotra.in",
+    url: "https://uditmalhotra.com",
   },
-  url: "https://uditmalhotra.in",
-  image: "https://uditmalhotra.in/images/terror-2016-1440.webp",
+  url: "https://uditmalhotra.com",
+  image: "https://uditmalhotra.com/images/terror-2016-1440.webp",
   inLanguage: b.language || "en",
   datePublished: b.datePublished || undefined,
   isbn: b.isbn || undefined,

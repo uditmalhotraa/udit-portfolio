@@ -5,9 +5,9 @@ export const PrivacyPolicy = () => {
     <LegalPageLayout title="Privacy Policy" lastUpdated="9 Dec 2026">
       <p className="text-gray-700 leading-relaxed mb-6 text-ink-dark">
         We respect your privacy. This Privacy Policy explains how{" "}
-        <span className="font-semibold">uditmalhotra.in</span> (“we,” “our,”
+        <span className="font-semibold">uditmalhotra.com</span> (“we,” “our,”
         “us”) collects, uses, and protects your information when you use{" "}
-        <span className="font-semibold">uditmalhotra.in</span>.
+        <span className="font-semibold">uditmalhotra.com</span>.
       </p>
 
       {/* Section 1 */}
@@ -148,7 +148,7 @@ export const PrivacyPolicy = () => {
         <br />
         📩 <span className="font-semibold">uditmalhotra05@gmail.com</span>
         <br />
-        🌐 <span className="font-semibold">uditmalhotra.in</span>
+        🌐 <span className="font-semibold">uditmalhotra.com</span>
       </p>
     </LegalPageLayout>
   );
