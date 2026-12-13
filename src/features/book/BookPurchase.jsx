@@ -32,18 +32,11 @@ const touchPress = {
   onLostPointerCapture: clearPress,
 };
 
-/* Fires into whatever analytics is on the page; harmless if neither exists. */
-const trackBuy = (format, store) => {
-  window.plausible?.("Buy click", { props: { format, store } });
-  window.gtag?.("event", "buy_click", { format, store });
-};
-
-const BuyButton = ({ href, label, store, price, format, isbn }) => (
+const BuyButton = ({ href, label, store, price, isbn }) => (
   <a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    onClick={() => trackBuy(format, store)}
     {...touchPress}
     className={BUY}
   >
@@ -82,7 +75,6 @@ BuyButton.propTypes = {
   label: PropTypes.string.isRequired,
   store: PropTypes.string,
   price: PropTypes.string,
-  format: PropTypes.string.isRequired,
   isbn: PropTypes.string.isRequired,
   Icon: PropTypes.elementType.isRequired,
 };
@@ -183,7 +175,6 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
                   <BuyButton
                     href={ebookURL}
                     label="Get eBook"
-                    format="ebook"
                     isbn={`ISBN: ${b.ebookIsbn}`}
                     store={b[isIndia ? `ebookStoreIN` : `ebookStoreWorld`]}
                     price={b[isIndia ? `ebookPriceIN` : `ebookPriceWorld`]}
@@ -192,7 +183,6 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
                   <BuyButton
                     href={paperbackURL}
                     label="Get Paperback"
-                    format="paperback"
                     isbn={`ISBN: ${isIndia ? b.paperbackIsbnIN : b.paperbackIsbnWorld}`}
                     store={
                       b[isIndia ? `paperbackStoreIN` : `paperbackStoreWorld`]
@@ -216,14 +206,6 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
           href={barURL}
           target="_self"
           rel="noopener noreferrer"
-          onClick={() =>
-            trackBuy(
-              "ebook",
-              featured[
-                isIndia ? `linkURLPaperbackIN` : `linkURLPaperbackWorld`
-              ],
-            )
-          }
           {...touchPress}
           className={`${PRESS_FEEDBACK} flex text-ink items-center justify-center gap-2 w-full rounded-lg bg-brass-dark py-3 font-display uppercase tracking-label text-base font-bold [&:is(:active,[data-pressed])]:bg-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field`}
         >

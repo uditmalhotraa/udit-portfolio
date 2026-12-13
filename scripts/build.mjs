@@ -11,7 +11,16 @@ const serverDir = await mkdtemp(join(root, "node_modules", ".prerender-"));
 try {
   await build({ root, build: { ssr: "src/entry-server.jsx", outDir: serverDir, copyPublicDir: false } });
   const { renderPage } = await import(pathToFileURL(join(serverDir, "entry-server.js")).href);
-  await build({ root });
+  const client = await build({
+    root,
+    build: { rollupOptions: { input: {
+      site: join(root, "index.html"),
+      analytics: join(root, "src/analytics/index.js"),
+    } } },
+  });
+  const analytics = client.output.find(chunk => chunk.type === "chunk" && chunk.isEntry && chunk.name === "analytics");
+  if (!analytics) throw new Error("Missing production analytics entry.");
+
   const template = await readFile(join(dist, "index.html"), "utf8");
   if (!template.includes("<!-- page-head -->") || !template.includes('<div id="root"></div>')) {
     throw new Error("The HTML template is missing its prerender placeholders.");
@@ -19,9 +28,11 @@ try {
 
   for (const page of [...pages, missingPage]) {
     const { head, body } = renderPage(page);
-    // The legal documents and error page use native links and need only the shared stylesheet.
+    // Static documents share the stylesheet but do not need the homepage React entry.
     const shell = page.path === "/" ? template : template.replace(/<script\b[^>]*type="module"[^>]*><\/script>/g, "");
-    const html = shell.replace("<!-- page-head -->", () => head).replace('<div id="root"></div>', () => body);
+    const documentShell = page === missingPage ? shell : shell.replace("</body>",
+      `<script type="module" src="/${analytics.fileName}"></script>\n  </body>`);
+    const html = documentShell.replace("<!-- page-head -->", () => head).replace('<div id="root"></div>', () => body);
     const file = join(dist, page.path.endsWith("/") ? page.path + "index.html" : page.path);
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);

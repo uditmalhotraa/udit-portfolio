@@ -1,3 +1,4 @@
+import { AnalyticsPreferences } from "./AnalyticsPreferences";
 import social from "../data/social.json";
 
 import IconInstagram from "./icons/IconInstagram";
@@ -45,13 +46,14 @@ export const Footer = () => {
         >
           Privacy Policy
         </a>
+        <AnalyticsPreferences />
       </div>
       <div className="flex flex-col w-full h-auto gap-2 mb-2">
         <p className="font-body text-md font-thin text-center opacity-75 text-ink-dark leading-relaxed">
           Name: Udit Malhotra
         </p>
         <p className="font-body text-md font-thin text-center opacity-75 text-ink-dark leading-relaxed">
-          Email: uditmalhotra05@gmail.com
+          Email: <a href="mailto:uditmalhotra05@gmail.com">uditmalhotra05@gmail.com</a>
         </p>
       </div>
       <div className="flex flex-col w-full h-auto">

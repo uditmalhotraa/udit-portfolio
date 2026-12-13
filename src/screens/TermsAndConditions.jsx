@@ -52,8 +52,8 @@ export const TermsAndConditions = () => {
       </ul>
 
       <p className="text-gray-700 mb-6 text-ink-dark">
-        For permission inquiries, contact:
-        <span className="font-semibold"> contact@uditmalhotra.in</span>
+        For permission inquiries, contact:{" "}
+        <a className="font-semibold" href="mailto:contact@uditmalhotra.in">contact@uditmalhotra.in</a>
       </p>
 
       {/* Section 3 */}
@@ -134,7 +134,7 @@ export const TermsAndConditions = () => {
       <p className="text-gray-700 leading-relaxed text-ink-dark">
         For any questions regarding these Terms, contact:
         <br />
-        📩 <span className="font-semibold">uditmalhotra05@gmail.com</span>
+        📩 <a className="font-semibold" href="mailto:uditmalhotra05@gmail.com">uditmalhotra05@gmail.com</a>
         <br />
         🌐 <span className="font-semibold">uditmalhotra.com</span>
       </p>

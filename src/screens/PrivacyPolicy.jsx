@@ -2,7 +2,7 @@ import { LegalPageLayout } from "../components/LegalPageLayout";
 
 export const PrivacyPolicy = () => {
   return (
-    <LegalPageLayout title="Privacy Policy" lastUpdated="9 Dec 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="13 Dec 2026">
       <p className="text-gray-700 leading-relaxed mb-6 text-ink-dark">
         We respect your privacy. This Privacy Policy explains how{" "}
         <span className="font-semibold">uditmalhotra.com</span> (“we,” “our,”
@@ -92,9 +92,11 @@ export const PrivacyPolicy = () => {
       </h2>
 
       <p className="text-gray-700 leading-relaxed mb-6 text-ink-dark">
-        We may use cookies to improve user experience, analyze traffic, and
-        remember preferences. You can disable cookies in your browser
-        settings if you prefer.
+        We save your analytics choice in your browser. If you allow Google
+        Analytics, it uses cookies to measure visits to public pages and clicks
+        on book, social profile, and email links. You can decline or withdraw
+        consent through Analytics preferences. The site sends the type of
+        email click without including the address or message.
       </p>
 
       {/* Section 5 */}
@@ -146,7 +148,7 @@ export const PrivacyPolicy = () => {
       <p className="text-gray-700 leading-relaxed text-ink-dark">
         If you have any questions regarding this Privacy Policy, contact:
         <br />
-        📩 <span className="font-semibold">uditmalhotra05@gmail.com</span>
+        📩 <a className="font-semibold" href="mailto:uditmalhotra05@gmail.com">uditmalhotra05@gmail.com</a>
         <br />
         🌐 <span className="font-semibold">uditmalhotra.com</span>
       </p>

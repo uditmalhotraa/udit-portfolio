@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { AnalyticsPreferences } from "./AnalyticsPreferences";
 import { Header } from "./Header";
 
 export const LegalPageLayout = ({ title, lastUpdated, children }) => (
@@ -15,6 +16,7 @@ export const LegalPageLayout = ({ title, lastUpdated, children }) => (
       <h1 className="mb-2 text-3xl font-bold">{title}</h1>
       <p className="mb-8 text-sm">Last Updated: {lastUpdated}</p>
       {children}
+      <AnalyticsPreferences />
     </main>
   </div>
 );

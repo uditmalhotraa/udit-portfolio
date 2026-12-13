@@ -21,6 +21,8 @@ Audit date 13 December 2026. Implementation is local. Live-domain checks describ
 
 ## Open evidence and administrative work
 
+- [ ] After the GA4 update is approved for release, check consent, the three custom click events and single page views in production DebugView and Realtime. The validation steps are in README.md.
+
 - [ ] Confirm publication dates by edition before adding them to structured data. Amazon India lists the 119-page Pothi paperback with a date of 7 November 2025. The site shows October 2025 without an edition distinction. [Pothi](https://store.pothi.com/book/udit-malhotra-terror-2016/) · [Amazon India paperback](https://www.amazon.in/dp/B0G1H5298X)
 - [ ] Check the four Amazon destinations manually in the intended markets. All four short links resolved. The Indian paperback product page confirmed title and details. The other three requests returned 503 at Amazon. LinkedIn returned 999 to the automated client. Both profile URLs were confirmed by the owner.
 - [ ] Review Hostinger path forwarding. Both legacy hostnames returned 301 to the primary homepage over HTTPS. A request for /robots.txt?source=audit on either old host also landed on the homepage and lost its path and query. On recheck both authoritative nameservers pointed the apex to Hostinger and www to the apex, but one public resolver still cached GitHub addresses and a request returned 404. Direct HTTPS tests against Hostinger for both names returned 301 and dropped the path and query. Keep the authoritative DNS configuration and arrange equivalent-path forwarding at the redirect service. [Google site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)

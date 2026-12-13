@@ -9,3 +9,11 @@
 html {
   @apply scroll-smooth;
 }
+
+[data-analytics-preferences] {
+  display: none;
+}
+
+html[data-analytics-available="true"] [data-analytics-preferences] {
+  display: inline-block;
+}
