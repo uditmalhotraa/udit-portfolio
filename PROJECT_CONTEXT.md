@@ -14,4 +14,6 @@ GitHub Pages serves https://uditmalhotra.com from the gh-pages branch of uditmal
 
 The homepage hydrates React for the storefront selector, animations and purchase tracking. Time zone selects the initial storefront locally. Server-rendered markup uses the worldwide default. Static legal pages use ordinary links and the shared stylesheet. A dedicated 404.html supplies the error document on GitHub Pages.
 
-The photo shows Udit holding the paperback. The owner confirmed both existing Instagram and LinkedIn URLs and approved the eyewitness sentence in the About paragraph and a higher animation opacity for readability. The rendered catalog continues to use the source values until edition discrepancies are resolved.
+The photo shows Udit holding the paperback. The owner confirmed both existing Instagram and LinkedIn URLs and approved the eyewitness sentence in the About paragraph and a higher animation opacity for readability.
+
+The Kindle purchase button displays ISBN 978-9334436945 in both storefronts. The paperback button displays the Pothi ISBN 979-8895418277 alongside Indian prices and the Amazon paperback ISBN 978-9334436945 alongside US prices. Udit supplied these display values.

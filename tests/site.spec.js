@@ -10,6 +10,8 @@ test.describe("prerendered homepage", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Terror 2016" })).toBeVisible();
     await expect(page.getByText(/historical fiction novel by Indian author Udit Malhotra/)).toBeVisible();
     await expect(page.getByRole("link", { name: /^Get eBook/ })).toHaveAttribute("href", worldwide.ebook);
+    await expect(page.getByRole("link", { name: /^Get Paperback/ })).toContainText(worldwide.paperbackIsbn);
+    await expect(page.getByRole("link", { name: /^Get eBook/ })).toContainText(kindleIsbn);
     const bookData = await page.locator('script[type="application/ld+json"]').textContent();
     expect(JSON.parse(bookData)["@graph"]).toContainEqual(expect.objectContaining({ "@type": "Book", name: "Terror 2016" }));
     await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(1);
@@ -48,12 +50,15 @@ for (const [title, path] of [
   });
 }
 
+const kindleIsbn = "ISBN: 978-9334436945";
 const india = {
+  paperbackIsbn: "ISBN: 979-8895418277",
   ebook: "https://amzn.in/d/3nbRkfs",
   paperback: "https://amzn.in/d/6XMNvl9",
   price: "₹499",
 };
 const worldwide = {
+  paperbackIsbn: "ISBN: 978-9334436945",
   ebook: "https://a.co/d/cM1VwkS",
   paperback: "https://a.co/d/dOGEEOR",
   price: "$6.49",
@@ -80,6 +85,8 @@ for (const [timezoneId, storefront, offers] of [
       await expect(dropdown).toHaveValue(storefront);
       await expect(page.getByRole("link", { name: /^Get eBook/ })).toHaveAttribute("href", offers.ebook);
       await expect(page.getByRole("link", { name: /^Get Paperback/ })).toHaveAttribute("href", offers.paperback);
+      await expect(page.getByRole("link", { name: /^Get eBook/ })).toContainText(kindleIsbn);
+      await expect(page.getByRole("link", { name: /^Get Paperback/ })).toContainText(offers.paperbackIsbn);
       const mobileLink = page.getByRole("link", { name: /^Get the book @/i });
       await expect(mobileLink).toBeVisible();
       await expect(mobileLink).toHaveAttribute("href", offers.paperback);
@@ -122,6 +129,8 @@ test("the header dropdown updates prices and links for both formats and the mobi
     await dropdown.selectOption(storefront);
     await expect(ebook).toHaveAttribute("href", offers.ebook);
     await expect(ebook).toContainText(ebookPrice);
+    await expect(ebook).toContainText(kindleIsbn);
+    await expect(paperback).toContainText(offers.paperbackIsbn);
     await expect(paperback).toHaveAttribute("href", offers.paperback);
     await expect(paperback).toContainText(offers.price);
     await expect(mobileLink).toHaveAttribute("href", offers.paperback);
@@ -204,7 +213,7 @@ for (const [width, height] of [[320, 720], [390, 844], [1440, 900]]) {
     expect(focusOutline).toEqual(["solid", "2px", "rgb(199, 154, 80)"]);
     await expect(banner).toHaveCSS("background-color", "rgb(31, 36, 32)");
     await expect(storefront).toHaveCSS("font-size", "16px");
-    await expect(page.getByText("ISBN: 979-8895418277", { exact: true })).toHaveCSS("font-size", "13px");
+    await expect(page.getByRole("link", { name: /^Get eBook/ }).getByText(kindleIsbn, { exact: true })).toHaveCSS("font-size", "13px");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     if (width >= 1024) {

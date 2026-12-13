@@ -184,7 +184,7 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
                     href={ebookURL}
                     label="Get eBook"
                     format="ebook"
-                    isbn={`ISBN: ${b.isbne}`}
+                    isbn={`ISBN: ${b.ebookIsbn}`}
                     store={b[isIndia ? `ebookStoreIN` : `ebookStoreWorld`]}
                     price={b[isIndia ? `ebookPriceIN` : `ebookPriceWorld`]}
                     Icon={Kindle}
@@ -193,7 +193,7 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
                     href={paperbackURL}
                     label="Get Paperback"
                     format="paperback"
-                    isbn={`ISBN: ${b.isbnp}`}
+                    isbn={`ISBN: ${isIndia ? b.paperbackIsbnIN : b.paperbackIsbnWorld}`}
                     store={
                       b[isIndia ? `paperbackStoreIN` : `paperbackStoreWorld`]
                     }
