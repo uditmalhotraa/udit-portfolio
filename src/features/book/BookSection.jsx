@@ -36,7 +36,7 @@ export const BookSection = ({ title, id, children }) => {
           scrub: 0.35,
         },
       })
-        .fromTo(card, { y: travel, opacity: 0.12 }, {
+        .fromTo(card, { y: travel, opacity: 0.94 }, {
           y: 0,
           opacity: 1,
           ease: "power1.out",
@@ -44,7 +44,7 @@ export const BookSection = ({ title, id, children }) => {
         })
         .to(card, {
           y: -travel * 0.75,
-          opacity: 0.16,
+          opacity: 0.94,
           ease: "power1.in",
           duration: 0.17,
         }, 0.83);

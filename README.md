@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Run `npm run lint` to check the JavaScript. Use `npm run build` to generate `dist/` with the homepage already rendered in `index.html`, then `npm run preview` to serve that build locally.
+Run `npm run lint` to check the JavaScript. Use `npm run build` to generate `dist/` with prerendered author and legal pages, a custom error page, and an XML sitemap, then `npm run preview` to serve that build locally.
 
 ## Smoke tests
 
@@ -20,7 +20,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests build the site, serve it on port 4173, and stub the country lookup. They cover the homepage with JavaScript disabled, the keyboard skip link, legal routes, regional purchase links, and chronology on wide screens.
+The tests build the site, serve it on port 4173, and exercise the on-device storefront selection. They cover the homepage with JavaScript disabled, the keyboard skip link, legal routes, regional purchase links, chronology on wide screens, canonical URLs, the sitemap, legacy bookmarks, and missing paths.
 
 ## Deployment
 

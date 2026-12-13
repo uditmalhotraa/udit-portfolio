@@ -8,31 +8,6 @@ import { Chronology } from "./Chronology";
 import book from "./book.json";
 import { useIndiaTimeZone } from "./useIndiaTimeZone";
 
-const jsonLd = (b) => ({
-  "@context": "https://schema.org",
-  "@type": "Book",
-  name: b.name,
-  author: {
-    "@type": "Person",
-    name: "Udit Malhotra",
-    url: "https://uditmalhotra.com",
-  },
-  url: "https://uditmalhotra.com",
-  image: "https://uditmalhotra.com/images/terror-2016-1440.webp",
-  inLanguage: b.language || "en",
-  datePublished: b.datePublished || undefined,
-  isbn: b.isbn || undefined,
-  numberOfPages: b.pages || undefined,
-  description: b.description || undefined,
-  offers: [b.offerEbook, b.offerPaperback].filter(Boolean).map((o) => ({
-    "@type": "Offer",
-    price: o.price,
-    priceCurrency: o.currency,
-    url: o.url,
-    availability: "https://schema.org/InStock",
-  })),
-});
-
 export const BookPage = () => {
   const contentRef = useRef(null);
   const indiaTimeZone = useIndiaTimeZone();
@@ -42,13 +17,6 @@ export const BookPage = () => {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd(featured)).replace(/</g, "\\u003c"),
-        }}
-      />
-
       <a
         href="#content"
         onClick={(event) => {
@@ -110,7 +78,9 @@ export const BookPage = () => {
               <BookSection title="About" id="about-heading">
                 <div className="flex flex-col mb-6 border-t border-rule-dark mt-1 pt-5">
                   <p className="font-body text-base leading-relaxed text-ink-dark">
-                    Inspired by actual events, this powerful novel unravels the untold
+                    Terror 2016 is a historical fiction novel by Indian author Udit
+                    Malhotra, who witnessed the January 2016 Pathankot airbase attack
+                    while living inside the Air Force Station. The novel tells the
                     stories of bravery, fear, and sacrifice during the Pathankot
                     Airbase terror attack, where ordinary lives met extraordinary
                     courage. Right from the making of a terrorist to the end. It shows

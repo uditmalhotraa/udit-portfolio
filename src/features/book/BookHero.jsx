@@ -1,3 +1,4 @@
+import { authorPhoto } from "../../data/pages.js";
 import PropTypes from "prop-types";
 import { useRef } from "react";
 import { gsap } from "gsap";
@@ -7,14 +8,6 @@ import Chip from "../../components/Chip.jsx";
 gsap.registerPlugin(useGSAP);
 
 let hasPlayedEntrance = false;
-
-const COVER_ALT =
-  "Udit Malhotra holding a paperback copy of his novel Terror 2016";
-
-/* Intrinsic dimensions of the source photo — these reserve the space and stop
- * the layout shifting as it loads. Update to match your actual file. */
-const COVER_W = 1170;
-const COVER_H = 1462;
 
 export const BookHero = ({ title, tagline }) => {
   const heroRef = useRef(null);
@@ -91,9 +84,9 @@ export const BookHero = ({ title, tagline }) => {
                   /images/terror-2016-960.webp 960w,
                   /images/terror-2016-1440.webp 1440w"
           sizes="(min-width: 1280px) 584px, (min-width: 1024px) 456px, 100vw"
-          width={COVER_W}
-          height={COVER_H}
-          alt={COVER_ALT}
+          width={960}
+          height={1280}
+          alt={authorPhoto.alt}
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-center"

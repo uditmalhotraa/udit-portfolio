@@ -1,0 +1,10 @@
+# Development instructions
+
+- Read PROJECT_CONTEXT.md and SEO_CHECKLIST.md before changing public content, routing, publishing, or domain configuration. Update these three documents as appropriate after significant development work.
+- Keep the React and Vite static build compatible with GitHub Pages. Use native links and semantic HTML. For each new public page, add its real screen, canonical path, metadata and regression coverage together.
+- Preserve typography, layout, responsive behavior, imagery, animation timing, reduced-motion support, keyboard navigation, regional selection, purchase links, click tracking, and the business verification tag. Present substantial visible copy or design changes to Udit for approval before implementation.
+- Use one descriptive title, description, canonical and coherent JSON-LD graph per indexable document. Use absolute HTTPS URLs on the primary domain and trailing slashes for directory pages. Use stable entity IDs. Include only published, canonical, indexable URLs in the sitemap.
+- Verify edition-specific claims with the author or an authoritative edition record before updating identifiers, pricing or dates. Keep ambiguous fields out of structured data and record discrepancies in SEO_CHECKLIST.md. Use owner-confirmed profiles for sameAs.
+- Reuse existing components and data. Keep code readable and changes focused. Keep above-the-fold text and links in static HTML, responsive images dimensioned, critical fonts self-hosted, and essential controls accessible.
+- Run npm run lint, npm run build, and npm test. Check static HTML with JavaScript disabled, links, redirects, status codes, sitemap, robots and graph references for SEO changes. For layout or performance changes, check narrow and wide viewports, keyboard and reduced motion. Record the measurement method and outstanding limitations.
+- Publish only dist/. Keep internal Markdown, audit output and credentials outside public/ and the deploy artifact. Obtain explicit approval before deploying, changing DNS, or using a paid service.

@@ -1,36 +1,25 @@
-import { Link, Routes, Route } from "react-router-dom";
+import PropTypes from "prop-types";
 import { BookPage } from "./features/book/BookPage";
 import { TermsAndConditions } from "./screens/TermsAndConditions";
 import { PrivacyPolicy } from "./screens/PrivacyPolicy";
-import ScrollToTop from "./components/ScrollToTop";
 
-function App() {
+function MissingPage() {
   return (
-    <>
-      <div className="w-full !h-full scroll-smooth">
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<BookPage />} />
-          <Route
-            path="/terms-and-conditions"
-            element={<TermsAndConditions />}
-          />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route
-            path="*"
-            element={
-              <main className="mx-auto max-w-2xl px-5 py-20 text-ink-dark">
-                <h1 className="font-stencil text-3xl">Page not found</h1>
-                <Link to="/" className="mt-4 inline-block text-brass-dark underline">
-                  Back to home
-                </Link>
-              </main>
-            }
-          />
-        </Routes>
-      </div>
-    </>
+    <main className="mx-auto max-w-2xl px-5 py-20 text-ink-dark">
+      <h1 className="font-stencil text-3xl">Page not found</h1>
+      <a href="/" className="mt-4 inline-block text-brass-dark underline">Back to home</a>
+    </main>
   );
 }
 
-export default App;
+const screens = {
+  "/": <BookPage />,
+  "/privacy-policy/": <PrivacyPolicy />,
+  "/terms-and-conditions/": <TermsAndConditions />,
+};
+
+export default function App({ path }) {
+  return <div className="w-full !h-full scroll-smooth">{screens[path] ?? <MissingPage />}</div>;
+}
+
+App.propTypes = { path: PropTypes.string.isRequired };

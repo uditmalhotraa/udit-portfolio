@@ -8,16 +8,16 @@ test.describe("prerendered homepage", () => {
   test("the initial HTML includes the book, purchase links, and structured data", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Terror 2016" })).toBeVisible();
-    await expect(page.getByText(/Inspired by actual events/)).toBeVisible();
+    await expect(page.getByText(/historical fiction novel by Indian author Udit Malhotra/)).toBeVisible();
     await expect(page.getByRole("link", { name: /^Get eBook/ })).toHaveAttribute("href", worldwide.ebook);
     const bookData = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(JSON.parse(bookData)).toMatchObject({ "@type": "Book", name: "Terror 2016" });
+    expect(JSON.parse(bookData)["@graph"]).toContainEqual(expect.objectContaining({ "@type": "Book", name: "Terror 2016" }));
     await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(1);
   });
 });
 
 test("the keyboard skip link focuses main content and keeps the current route", async ({ page }) => {
-  await page.goto("/#/");
+  await page.goto("/");
   const homeURL = page.url();
 
   await page.keyboard.press("Tab");
@@ -37,7 +37,7 @@ for (const [title, path] of [
     await page.setViewportSize({ width: 768, height: 900 });
     await page.goto("/");
     await page.getByRole("link", { name: title }).click();
-    await expect(page).toHaveURL(`/#/${path}`);
+    await expect(page).toHaveURL(`/${path}/`);
 
     await page.reload();
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
@@ -298,7 +298,8 @@ test("the About card enters, fades out at the top, and returns when scrolling ba
 
   await scroll("top", 0.85);
   await expect.poll(offset).toBeGreaterThan(10);
-  await expect.poll(opacity).toBeLessThan(0.8);
+  await expect.poll(opacity).toBeLessThan(0.995);
+  expect(await opacity()).toBeGreaterThanOrEqual(0.93);
 
   await scroll("top", 0.45);
   await expect(card).toHaveCSS("opacity", "1");
@@ -306,7 +307,8 @@ test("the About card enters, fades out at the top, and returns when scrolling ba
 
   await scroll("bottom", 0.17);
   await expect.poll(offset).toBeLessThan(-15);
-  await expect.poll(opacity).toBeLessThan(0.7);
+  await expect.poll(opacity).toBeLessThan(0.995);
+  expect(await opacity()).toBeGreaterThanOrEqual(0.93);
 
   await scroll("top", 0.45);
   await expect(card).toHaveCSS("opacity", "1");
