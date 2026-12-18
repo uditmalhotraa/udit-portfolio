@@ -23,6 +23,8 @@ Audit date 13 December 2026. Implementation is local. Live-domain checks describ
 
 ## Verification
 
+- Local Chromium and WebKit checks at 390 × 844 sampled the portrait, both layers of both gradients and diagram progress after 22.5 seconds and again 750 ms later. All six values changed in each engine. All 64 browser checks passed, including reduced motion. Physical-device verification awaits release.
+
 - 18 December 2026. The literary refinement passed lint, production build and 64 Chromium/WebKit browser checks. Full-page preview screenshots were inspected at 390, 768, 1280 and 1440 CSS pixels with no horizontal overflow. The rendered page has one book-title H1 and four H2 section headings. Testing used emulated viewports.
 
 - 18 December 2026. The local production build passed 29 Chromium tests, including About anchor alignment within two pixels of the intended scroll margin at 390 and 1440 pixels, footer-free legal pages and consent withdrawal. Browser style checks confirmed matching navigation and selector backgrounds, four equal footer radii, and the CTA arrow motion switching off under reduced motion. Physical devices and hosted behavior await verification.

@@ -52,13 +52,13 @@
   background: radial-gradient(ellipse 32% 195% at 23% 4%,
     #609d79 0%, #316b50 31%, #529773 54%, #8ab69a 67%,
     #62977c 71%, #264c3b 78%, #112d25 89%, transparent 100%);
-  animation: book-fold 16s ease-in-out both;
+  animation: book-fold 16s ease-in-out infinite alternate;
 }
 
 .book-silk::after {
   background: radial-gradient(ellipse 32% 145% at 81% 5%,
     #96bba1 0%, #679e83 36%, #488061 53%, #294c3b 72%, transparent 100%);
-  animation: book-light 21s ease-in-out both;
+  animation: book-light 21s ease-in-out infinite alternate;
 }
 
 :is(.book-hero, .book-footer)::after {
@@ -335,7 +335,7 @@
   .book-format-icon svg { width: 18px; height: 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .book-portrait { animation: portrait-swivel 8s ease-in-out 1.65s 1; }
+  .book-portrait { animation: portrait-swivel 8s ease-in-out 1.65s infinite; }
   .book-format-icon { transition: transform .22s ease-out; }
   .book-buy:focus-visible .book-format-icon { transform: translateY(-2px); }
 }

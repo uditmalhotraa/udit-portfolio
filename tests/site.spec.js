@@ -59,6 +59,10 @@ test("book draws the full inlet before the outlet and respects reduced motion", 
   await expect(outletInk).toHaveCSS("opacity", "1");
   await setTime(4850);
   await expect(outletInk).toHaveCSS("opacity", "0");
+  await setTime(6350);
+  expect(await offset(inlet)).toBeCloseTo(50);
+  await setTime(9000);
+  expect(await offset(branch)).toBeCloseTo(50);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(flow).toHaveCSS("animation-name", "none");
   await expect(page.locator(".book-wire-ink").first()).toBeHidden();
@@ -211,6 +215,13 @@ test("the light sweep passes across the photo once and respects reduced motion",
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
+  await expect(page.locator(".book-portrait")).toHaveCSS("animation-iteration-count", "infinite");
+  expect(await page.locator(".book-silk").evaluateAll(layers =>
+    layers.flatMap(node => ["::before", "::after"].map(pseudo => {
+      const style = getComputedStyle(node, pseudo);
+      return [style.animationIterationCount, style.animationDirection];
+    })),
+  )).toEqual(Array(4).fill(["infinite", "alternate"]));
   const sweep = page.locator("[data-hero-sweep]");
   const opacity = () => sweep.evaluate(element => Number(getComputedStyle(element).opacity));
   await expect(page.locator(".book-portrait")).toHaveCSS("animation-name", "portrait-swivel");

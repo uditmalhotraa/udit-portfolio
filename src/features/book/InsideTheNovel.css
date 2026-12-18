@@ -28,7 +28,7 @@
   text-align: center; color: #506051; font-size: clamp(15px, 1.3vw, 19px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .book-flow-revealed { animation: book-flow-cycle 5s linear both; }
+  .book-flow-revealed { animation: book-flow-cycle 5s linear infinite; }
 }
 .book-inputs {
   display: grid;
