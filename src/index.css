@@ -1,3 +1,6 @@
+@import "./features/book/Book.css";
+@import "./features/book/InsideTheNovel.css";
+@import "./screens/LegalPage.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,8 +9,8 @@
   @apply transition-colors duration-500;
 }
 
-html {
-  @apply scroll-smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 [data-analytics-preferences] {

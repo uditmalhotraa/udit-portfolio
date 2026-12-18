@@ -69,7 +69,7 @@ test("old bookmarks, directory redirects, and missing paths", async ({ page, req
     await page.goto("/#" + path.slice(0, -1));
     await expect(page).toHaveURL(path);
   }
-  for (const path of ["/ulabs", "/missing/", "/AGENTS.md", "/PROJECT_CONTEXT.md", "/SEO_CHECKLIST.md"]) {
+  for (const path of ["/missing/", "/ulabs", "/ulabs/", "/AGENTS.md", "/PROJECT_CONTEXT.md", "/SEO_CHECKLIST.md"]) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(404);
     expect(await response.text()).toContain('name="robots" content="noindex"');

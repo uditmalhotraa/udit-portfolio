@@ -6,12 +6,6 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const CARD =
-  "relative z-10 flex flex-col px-4 md:px-6 rounded-2xl w-full h-auto border shadow-container border-rule-dark backdrop-blur-sm bg-panel-dark/[0.85] focus-within:!transform-none focus-within:!opacity-100";
-
-const CARD_HEADING =
-  "font-stencil uppercase tracking-label text-2xl font-regular text-field-dark";
-
 export const BookSection = ({ title, id, children }) => {
   const frameRef = useRef(null);
   const cardRef = useRef(null);
@@ -54,9 +48,9 @@ export const BookSection = ({ title, id, children }) => {
   });
 
   return (
-    <div ref={frameRef}>
-      <section ref={cardRef} aria-labelledby={id} className={CARD}>
-        <h2 id={id} className={`${CARD_HEADING} mb-4 pt-5`}>
+    <div ref={frameRef} className="book-section-frame" id={id} tabIndex={-1}>
+      <section ref={cardRef} aria-labelledby={`${id}-title`} className="book-card">
+        <h2 id={`${id}-title`} className="book-section-title">
           {title}
         </h2>
         {children}

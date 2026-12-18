@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { Header } from "../../components/Header";
+import { BookHeader } from "./BookHeader";
 import { Footer } from "../../components/Footer";
 import { BookHero } from "./BookHero";
 import { BookPurchase } from "./BookPurchase";
 import { BookSection } from "./BookSection";
-import { Chronology } from "./Chronology";
+import { InsideTheNovel } from "./InsideTheNovel";
+import chronology from "./chronology.json";
 import book from "./book.json";
 import { useIndiaTimeZone } from "./useIndiaTimeZone";
 
@@ -29,78 +30,38 @@ export const BookPage = () => {
         Skip to content
       </a>
 
-      <div className="relative flex flex-col w-full bg-surface-dark">
-        <Header>
-          <div className="relative isolate shrink-0 before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-1.5 before:-z-10 before:rounded-lg before:border before:border-[#667563] before:bg-panel-dark hover:before:border-field-dark focus-within:before:outline focus-within:before:outline-2 focus-within:before:outline-brass-dark lg:before:inset-y-0">
-            <select
-              aria-label="Amazon storefront"
-              value={storefront}
-              onChange={(event) => setSelectedStorefront(event.target.value)}
-              className="h-12 w-[4.5rem] cursor-pointer appearance-none rounded-lg border border-transparent bg-transparent pl-3 pr-8 font-mono text-base font-bold text-ink-dark [color-scheme:dark] focus:[outline:none] lg:w-20"
-            >
-              <option value="IN">IN</option>
-              <option value="US">US</option>
-            </select>
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-1/2 h-3 w-3 -translate-y-1/2 text-ink-dark/70"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-            </svg>
-          </div>
-        </Header>
-
-        {/* pb-24 on mobile clears the fixed buy bar rendered by BookPurchase. */}
-        <main
-          id="content"
-          ref={contentRef}
-          tabIndex={-1}
-          className="flex flex-col lg:flex-row px-5 lg:px-0 mt-[5.5rem] lg:mt-28 scroll-mt-[5.5rem] lg:scroll-mt-28 mb-10 pb-24 lg:pb-0 gap-12 w-full max-w-[768px] lg:max-w-[986px] xl:max-w-[1236px] 2xl:max-w-[1456px] mx-auto"
-        >
-          <BookHero
-            title={featured.name}
-            tagline={featured.tagline || "Inspired by the Pathankot airbase attack"}
-          />
-
-          <div className="flex flex-col w-full min-w-0 gap-12 mt-0">
-            <div className="flex flex-col w-full gap-8">
-              <BookPurchase
-                isIndia={storefront === "IN"}
-                animatePriceChange={selectedStorefront !== null}
-              />
-
-              <BookSection title="About" id="about-heading">
-                <div className="flex flex-col mb-6 border-t border-rule-dark mt-1 pt-5">
-                  <p className="font-body text-base leading-relaxed text-ink-dark">
-                    Terror 2016 is a historical fiction novel by Indian author Udit
-                    Malhotra, who witnessed the January 2016 Pathankot airbase attack
-                    while living inside the Air Force Station. The novel tells the
-                    stories of bravery, fear, and sacrifice during the Pathankot
-                    Airbase terror attack, where ordinary lives met extraordinary
-                    courage. Right from the making of a terrorist to the end. It shows
-                    the psychology of terrorism, the war industry and the involvement
-                    of power and money as the driving force. Providing a deep dive
-                    into the mysteries and thrills of how our world works, along with
-                    a humanitarian approach for a better future.
-                  </p>
-                </div>
-              </BookSection>
-
-              <BookSection title="Chronology" id="chronology-heading">
-                <div className="flex flex-col mb-6 border-t border-rule-dark mt-1 pt-6">
-                  <Chronology />
-                </div>
-              </BookSection>
-            </div>
-            <Footer />
+      <div className="book-site">
+        <BookHeader storefront={storefront} onChange={setSelectedStorefront} />
+        <main id="content" ref={contentRef} tabIndex={-1}>
+          <BookHero title={featured.name} tagline="Inspired by an event the author witnessed firsthand, Terror 2016 explores the human realities of terrorism, conflict and courage beyond the headlines." />
+          <InsideTheNovel title={featured.name} />
+          <section className="book-author-note" aria-labelledby="author-note-heading">
+            <h2 id="author-note-heading">A note from the author</h2>
+            <figure>
+              <blockquote>Some stories are written from imagination. Others begin with experiences that never leave us.</blockquote>
+              <figcaption>— Udit Malhotra</figcaption>
+            </figure>
+          </section>
+          <div className="book-details">
+            <BookSection title="The story behind the book" id="about-heading">
+              <div className="book-synopsis">
+                <p>Terror 2016 is a historical fiction novel by Indian author Udit Malhotra, who witnessed the January 2016 Pathankot airbase attack while living inside the Air Force Station.</p>
+                <p>The novel tells the stories of bravery, fear, and sacrifice during the Pathankot Airbase terror attack, where ordinary lives met extraordinary courage. It follows the making of a terrorist through to the end of the attack.</p>
+                <p>The novel explores the psychology of terrorism and the role of power and money in the war industry. It asks how these forces shape ordinary lives and what a more humane future might look like.</p>
+              </div>
+              <details id="chronology" className="book-timeline">
+                <summary>Pathankot attack chronology</summary>
+                <ol>
+                  {chronology.map(({ id, stamp, text }) => (
+                    <li key={id}><strong>{stamp}</strong><p>{text}</p></li>
+                  ))}
+                </ol>
+              </details>
+            </BookSection>
+            <BookPurchase isIndia={storefront === "IN"} animatePriceChange={selectedStorefront !== null} />
           </div>
         </main>
+        <Footer />
       </div>
     </>
   );

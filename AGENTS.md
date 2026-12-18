@@ -9,3 +9,4 @@
 - Run npm run lint, npm run build, and npm test. Check static HTML with JavaScript disabled, links, redirects, status codes, sitemap, robots and graph references for SEO changes. For layout or performance changes, check narrow and wide viewports, keyboard and reduced motion. Record the measurement method and outstanding limitations.
 - Publish only dist/. Keep internal Markdown, audit output and credentials outside public/ and the deploy artifact. Obtain explicit approval before deploying, changing DNS, or using a paid service.
 - Keep analytics opt-in and production-only. Use the existing page-view owner and the catalog-based click handler. Exercise the consent, privacy and duplicate-event regressions when changing navigation or tracked links.
+- Keep the homepage focused on the books. Its design uses the UM monogram, Poppins, a green fabric gradient and paper-grain sections.

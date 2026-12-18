@@ -1,0 +1,20 @@
+.book-site.legal-page { color: #283e30; padding: 0 var(--gutter); }
+.legal-header { border-bottom: 1px solid #c8d2c5; }
+.legal-header nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 56px;
+}
+.legal-header .book-brand { font-size: 19px; }
+.legal-home { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.legal-home:hover { text-decoration: underline; }
+.legal-copy {
+  max-width: 72ch; margin-inline: auto; padding-block: clamp(32px, 5vw, 72px);
+  line-height: 1.7; overflow-wrap: anywhere;
+}
+.legal-heading { margin-bottom: 28px; }
+.legal-heading h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
+.legal-heading p { margin-top: 10px; color: #516356; font-size: .9rem; }
+.legal-copy h2 { padding-top: 20px; border-top: 1px solid #ced8ca; line-height: 1.35; }
+.legal-copy a { text-decoration: underline; text-underline-offset: .2em; }
+.legal-copy [data-analytics-preferences] { margin-top: 24px; font: inherit; color: inherit; }
+.legal-page a:focus-visible { outline-color: var(--forest); }
