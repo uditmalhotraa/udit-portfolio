@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import Chip from "../../components/Chip.jsx";
+
 
 gsap.registerPlugin(useGSAP);
 
@@ -62,41 +62,27 @@ export const BookHero = ({ title, tagline }) => {
     <section
       ref={heroRef}
       aria-labelledby="book-title"
-      className="relative z-20 flex w-full flex-col lg:sticky lg:top-28 lg:w-[456px] lg:shrink-0 lg:self-start xl:w-[584px]"
+      className="book-hero"
     >
-      <div className="relative z-10 -mx-2 flex flex-col gap-2 rounded-2xl border border-rule-dark bg-panel-dark/70 p-5 shadow-container backdrop-blur-xl md:-mx-4">
-        <h1
-          id="book-title"
-          className="font-stencil uppercase tracking-display text-4xl lg:text-5xl md:text-6xl font-extrabold text-field-dark"
-        >
-          <span data-hero-title className="block">{title}</span>
-        </h1>
-        <p data-hero-tagline className="font-mono text-[14px] uppercase tracking-label text-ink-dark/70">
-          {tagline}
-        </p>
-      </div>
-
-      <div className="relative -mt-6 h-[600px] overflow-hidden rounded-2xl border border-rule-dark shadow-container md:h-[824px] lg:-mt-8 lg:h-[524px] xl:h-[724px]">
-        <img
-          data-hero-image
-          src="/images/terror-2016-960.webp"
-          srcSet="/images/terror-2016-480.webp 480w,
-                  /images/terror-2016-960.webp 960w,
-                  /images/terror-2016-1440.webp 1440w"
-          sizes="(min-width: 1280px) 584px, (min-width: 1024px) 456px, 100vw"
-          width={960}
-          height={1280}
-          alt={authorPhoto.alt}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <span
-          aria-hidden="true"
-          data-hero-sweep
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(106deg,transparent_30%,#c79a501f_42%,#ffe3ab73_50%,#ffe3ab1f_57%,transparent_69%)] opacity-0"
-        />
-        <Chip className="book-hero-badge absolute bottom-3 left-3 bg-surface" text="LATEST RELEASE" />
+      <div className="book-silk" aria-hidden="true" />
+      <div className="book-hero-body">
+        <div className="book-intro">
+          <span className="book-hero-badge">Historical Fiction · 2025</span>
+          <h1 id="book-title" data-hero-title>{title}</h1>
+          <p data-hero-tagline>{tagline}</p>
+          <div className="book-actions">
+            <a className="book-primary" href="#book-heading">Get the book <span className="book-profile" aria-hidden="true"><span className="book-cta-arrow">↗</span></span></a>
+            <a className="book-secondary" href="#inside-the-novel">Inside the novel <span aria-hidden="true">↓</span></a>
+          </div>
+          <p className="book-availability">Available in paperback and eBook.</p>
+        </div>
+        <div className="book-portrait">
+          <img data-hero-image src="/images/terror-2016-960.webp"
+            srcSet="/images/terror-2016-480.webp 480w, /images/terror-2016-960.webp 960w, /images/terror-2016-1440.webp 1440w"
+            sizes="(max-width: 720px) min(88vw, 440px), min(39vw, 440px)"
+            width={960} height={1280} alt={authorPhoto.alt} fetchPriority="high" decoding="async" />
+          <span aria-hidden="true" data-hero-sweep />
+        </div>
       </div>
     </section>
   );

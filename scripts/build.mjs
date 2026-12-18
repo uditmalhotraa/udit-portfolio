@@ -30,7 +30,7 @@ try {
     const { head, body } = renderPage(page);
     // Static documents share the stylesheet but do not need the homepage React entry.
     const shell = page.path === "/" ? template : template.replace(/<script\b[^>]*type="module"[^>]*><\/script>/g, "");
-    const documentShell = page === missingPage ? shell : shell.replace("</body>",
+    const documentShell = page.noindex ? shell : shell.replace("</body>",
       `<script type="module" src="/${analytics.fileName}"></script>\n  </body>`);
     const html = documentShell.replace("<!-- page-head -->", () => head).replace('<div id="root"></div>', () => body);
     const file = join(dist, page.path.endsWith("/") ? page.path + "index.html" : page.path);
@@ -38,7 +38,7 @@ try {
     await writeFile(file, html);
   }
 
-  const urls = pages.map(page => `  <url><loc>${origin}${page.path}</loc></url>`);
+  const urls = pages.filter(page => !page.noindex).map(page => `  <url><loc>${origin}${page.path}</loc></url>`);
   await writeFile(join(dist, "sitemap.xml"), [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

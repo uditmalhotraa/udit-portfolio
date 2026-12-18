@@ -4,7 +4,7 @@ export const pages = [
   {
     path: "/",
     title: "Udit Malhotra | Author of Terror 2016",
-    description: "Official website of Udit Malhotra, Indian author of Terror 2016, a historical fiction novel inspired by the Pathankot airbase attack. Explore and buy his books.",
+    description: "Explore Terror 2016 by Indian author Udit Malhotra, a historical fiction novel inspired by the Pathankot airbase attack. Find paperback and eBook editions.",
   },
   {
     path: "/privacy-policy/",
@@ -20,6 +20,7 @@ export const pages = [
 
 export const missingPage = {
   path: "/404.html",
+  noindex: true,
   title: "Page not found | Udit Malhotra",
   description: "This page could not be found. Visit Udit Malhotra’s homepage to explore Terror 2016.",
 };

@@ -10,16 +10,14 @@ import { BookSection } from "./BookSection";
 
 gsap.registerPlugin(useGSAP);
 
-const DIVIDER = "border-t border-rule-dark";
+const DIVIDER = "border-t border-[#c8d2c5]";
 
-const LABEL =
-  "font-mono text-[14px] uppercase tracking-label text-field-dark";
+const LABEL = "book-spec-label";
 
 const PRESS_FEEDBACK =
   "transition-[color,background-color,border-color,transform] duration-150 ease-out [&:is(:active,[data-pressed])]:duration-75 motion-safe:[&:is(:active,[data-pressed])]:scale-[0.98] motion-reduce:transition-none";
 
-const BUY =
-  `${PRESS_FEEDBACK} !z-1 font-body group flex-1 flex flex-col shadow-container backdrop-blur-3xl items-center justify-center gap-1 h-10 py-5 px-3 rounded-xl border border-field-dark bg-panel-dark/[0.5] text-ink-dark uppercase tracking-label text-lg font-bold hover:text-brass-dark hover:border-brass-dark hover:bg-brass-dark/[0.06] [&:is(:active,[data-pressed])]:border-brass-dark [&:is(:active,[data-pressed])]:bg-brass-dark/[0.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-dark`;
+const BUY = `${PRESS_FEEDBACK} book-buy group`;
 
 const clearPress = ({ currentTarget }) => currentTarget.removeAttribute("data-pressed");
 
@@ -32,7 +30,7 @@ const touchPress = {
   onLostPointerCapture: clearPress,
 };
 
-const BuyButton = ({ href, label, store, price, isbn }) => (
+const BuyButton = ({ href, label, store, price, isbn, Icon }) => (
   <a
     href={href}
     target="_blank"
@@ -40,13 +38,14 @@ const BuyButton = ({ href, label, store, price, isbn }) => (
     {...touchPress}
     className={BUY}
   >
-    <div className="w-full font-body px-1 lg:px-2.5 flex flex-row items-center justify-between gap-2">
+    <div className="book-offer-row">
+      <span className="book-format-icon"><Icon aria-hidden="true" /></span>
       <div className="flex min-w-0 flex-col items-start leading-4 gap-1">
-        <span className="inline-flex text-base items-center gap-[6px]">
+        <span className="inline-flex text-base font-medium items-center gap-[6px]">
           {label}
           <ArrowRightIcon
             aria-hidden="true"
-            className="transition-transform duration-150 motion-safe:[@media(hover:hover)]:group-hover:translate-x-1 fill-ink-dark group-hover:fill-brass-dark"
+            className="transition-transform duration-150 motion-safe:[@media(hover:hover)]:group-hover:translate-x-1 fill-current"
           />
         </span>
         <span className="break-words text-[0.8125rem] leading-5 tracking-normal">
@@ -81,11 +80,11 @@ BuyButton.propTypes = {
 
 /* Spec rows — only the fields you actually supply in book.json get rendered. */
 const Spec = ({ items }) => (
-  <dl className="grid grid-cols-2 gap-x-6 gap-y-3">
+  <dl className="book-specs">
     {items.map(([term, value]) => (
       <div key={term} className="flex flex-col gap-[2px]">
         <dt className={LABEL}>{term}</dt>
-        <dd className="font-body text-base text-ink-dark">
+        <dd className="text-base">
           {value}
         </dd>
       </div>
@@ -145,7 +144,7 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
             return (
               <article
                 key={b.id ?? b.name}
-                className={`flex flex-col pt-1 pb-5 ${
+                className={`flex flex-col pt-1 ${
                   isLast ? "" : `${DIVIDER} mb-5`
                 }`}
               >
@@ -153,7 +152,7 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
                   className={
                     single
                       ? "sr-only"
-                      : "font-display uppercase tracking-display text-xl font-bold text-ink-dark mb-4"
+                      : "font-display uppercase tracking-display text-xl font-bold mb-4"
                   }
                 >
                   {b.name}
@@ -164,14 +163,6 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
                 <div
                   className={`relative flex flex-col items-stretch w-full ${DIVIDER} mt-5 pt-5 gap-3`}
                 >
-                  <div
-                    aria-hidden="true"
-                    className=" absolute top-[20%] left-[5%] lg:left-[15%] h-12 w-40 lg:w-56 blur-xl rounded-full bg-brass"
-                  ></div>
-                  <div
-                    aria-hidden="true"
-                    className=" absolute bottom-[10%] left-[15%] lg:left-[20%] h-12 w-40 lg:w-72 blur-xl rounded-full bg-brass"
-                  ></div>
                   <BuyButton
                     href={ebookURL}
                     label="Get eBook"
@@ -201,13 +192,13 @@ export const BookPurchase = ({ isIndia, animatePriceChange }) => {
 
       {/* Mobile buy bar. BookPage adds pb-24 on small screens so this never
           covers the footer. */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 p-3 bg-panel-dark/90 backdrop-blur-md border-t border-rule-dark">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 p-3 book-mobile-bar">
         <a
           href={barURL}
           target="_self"
           rel="noopener noreferrer"
           {...touchPress}
-          className={`${PRESS_FEEDBACK} flex text-ink items-center justify-center gap-2 w-full rounded-lg bg-brass-dark py-3 font-display uppercase tracking-label text-base font-bold [&:is(:active,[data-pressed])]:bg-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field`}
+          className={`${PRESS_FEEDBACK} flex text-ink items-center justify-center gap-2 w-full rounded-lg book-mobile-buy py-3 text-base font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field`}
         >
           <span>
             Get the book

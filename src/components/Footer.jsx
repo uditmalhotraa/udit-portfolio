@@ -9,23 +9,24 @@ export const Footer = () => {
     switch (socialName) {
       case "Linkedin":
         return (
-          <IconLinkedin className="w-[36px] h-[36px] fill-ink-dark group-hover:fill-brass-dark" />
+          <IconLinkedin className="h-9 w-9" aria-hidden="true" />
         );
       case "Instagram":
         return (
-          <IconInstagram className="w-[36px] h-[36px] fill-ink-dark group-hover:fill-brass-dark" />
+          <IconInstagram className="h-9 w-9" aria-hidden="true" />
         );
       default:
         break;
     }
   };
   return (
-    <footer className="flex flex-col w-full">
+    <footer id="contact" tabIndex={-1} className="book-footer flex flex-col w-full">
+      <div className="book-silk" aria-hidden="true" />
       <div className="flex flex-row justify-center gap-4 flex-wrap w-full h-auto mb-10">
         {social.map((socialData) => (
           <a
             key={socialData.socialIndex}
-            className="flex flex-col justify-center items-center group shadow-md rounded-2xl w-auto h-auto p-3 cursor-pointer border border-rule-dark hover:border-brass-dark backdrop-blur-sm bg-panel-dark hover:bg-panel-dark/[0.05]"
+            className="book-social-link inline-flex items-center justify-center rounded-2xl border p-3 shadow-md"
             href={socialData.link}
             aria-label={`Udit Malhotra on ${socialData.name}`}
           >
@@ -49,15 +50,15 @@ export const Footer = () => {
         <AnalyticsPreferences />
       </div>
       <div className="flex flex-col w-full h-auto gap-2 mb-2">
-        <p className="font-body text-md font-thin text-center opacity-75 text-ink-dark leading-relaxed">
+        <p className="font-body text-md font-thin text-center text-ink-dark leading-relaxed">
           Name: Udit Malhotra
         </p>
-        <p className="font-body text-md font-thin text-center opacity-75 text-ink-dark leading-relaxed">
+        <p className="font-body text-md font-thin text-center text-ink-dark leading-relaxed">
           Email: <a href="mailto:uditmalhotra05@gmail.com">uditmalhotra05@gmail.com</a>
         </p>
       </div>
       <div className="flex flex-col w-full h-auto">
-        <p className="font-body text-md font-thin text-center opacity-75 text-ink-dark leading-relaxed">
+        <p className="font-body text-md font-thin text-center text-ink-dark leading-relaxed">
           Designed, developed, and owned by <br />
           Udit Malhotra
         </p>

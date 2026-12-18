@@ -1,4 +1,5 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
 import { BookPage } from "./features/book/BookPage";
 import { pages } from "./data/pages.js";
 import "./index.css";
@@ -20,7 +21,27 @@ function followLegacyLink() {
   return true;
 }
 
+function resetHomepageOnReload() {
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (location.pathname !== "/" || navigation?.type !== "reload") return;
+
+  const previousRestoration = history.scrollRestoration;
+  history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+
+  // Complete the reset after the browser has restored document focus and layout.
+  window.addEventListener("pageshow", () => {
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active !== document.body) active.blur();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      history.scrollRestoration = previousRestoration;
+    });
+  }, { once: true });
+}
+
 if (!followLegacyLink()) {
+  resetHomepageOnReload();
   window.addEventListener("hashchange", followLegacyLink);
   const root = document.getElementById("root");
   const page = <div className="w-full !h-full scroll-smooth"><BookPage /></div>;
@@ -28,7 +49,11 @@ if (!followLegacyLink()) {
     hydrateRoot(root, page);
   } else if (import.meta.env.DEV) {
     import("./App.jsx").then(({ default: App }) => {
-      createRoot(root).render(<App path={location.pathname.replace(/\/?$/, "/")} />);
+      // Dev pages mount after the browser's initial fragment lookup.
+      flushSync(() => createRoot(root).render(<App path={location.pathname.replace(/\/?$/, "/")} />));
+      const target = document.getElementById(location.hash.slice(1));
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ behavior: "instant" });
     });
   }
 }

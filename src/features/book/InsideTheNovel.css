@@ -1,0 +1,178 @@
+@property --book-flow-time {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+@keyframes book-flow-cycle {
+  from { --book-flow-time: 0; }
+  to { --book-flow-time: 100; }
+}
+
+.book-flow {
+
+  position: relative;
+  color: #203126;
+  padding: clamp(52px, 6vw, 100px) clamp(4px, 2vw, 42px) 64px;
+}
+.book-flow-heading {
+  margin-bottom: 8px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.book-flow-subtitle {
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+  text-align: center; color: #506051; font-size: clamp(15px, 1.3vw, 19px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book-flow-revealed { animation: book-flow-cycle 5s linear both; }
+}
+.book-inputs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.book-input-slot { display: grid; }
+.book-input {
+  margin-inline: clamp(5px, .8vw, 12px);
+  padding: clamp(24px, 3vw, 48px) clamp(12px, 1.8vw, 34px);
+  border: 1px solid #c8d2c5;
+  border-radius: clamp(16px, 1.7vw, 28px);
+  background: var(--card-tint);
+  text-align: center;
+}
+.book-input h3 { font-size: clamp(17px, 1.48vw, 25px); font-weight: 500; line-height: 1.25; }
+.book-input p {
+  margin: 12px auto 0;
+  color: #506051;
+  font-size: clamp(14px, 1.17vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.book-wires { display: block; width: 100%; height: clamp(62px, 5.8vw, 94px); overflow: visible; }
+/* Draw in the path's own coordinates so resizing never changes its normalized
+   length. The visible strokes keep their width in screen pixels. */
+.book-wire-track, .book-wire-ink {
+  fill: none;
+  stroke: #bccbbd;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.book-wire-ink {
+  stroke: #338450;
+  stroke-width: 2.7;
+  /* Each completed line fades over six percent of the cycle. */
+  opacity: clamp(0, (var(--fade-end, 60) - var(--book-flow-time)) / 6, 1);
+}
+.book-wire-reveal {
+  fill: none;
+  stroke: white;
+  stroke-width: 18;
+  stroke-dasharray: 100 100;
+  --draw-duration: calc(var(--draw-end, 54) - var(--draw-start, 0));
+  stroke-dashoffset: clamp(0, (var(--draw-end, 54) - var(--book-flow-time)) * 100 / var(--draw-duration), 100);
+}
+.book-hub {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: .36em;
+  padding: .48em .95em;
+  border: 1px solid #456e52;
+  border-radius: 22px;
+  background: #30533d;
+  box-shadow: 0 0 0 7px rgb(126 155 127 / 17%), 0 8px 20px rgb(35 64 39 / 12%);
+  color: var(--paper);
+  font-size: clamp(27px, 2.7vw, 44px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.book-outcomes { width: min(100%, 44rem); margin-inline: auto; --fade-end: 97; }
+.book-output-wire { height: 28px; --draw-start: 60; --draw-end: 69; }
+.book-fan-wide, .book-fan-narrow { height: 64px; --draw-start: 69; --draw-end: 91; }
+.book-fan-narrow { display: none; }
+.book-chip-row {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center; align-items: start;
+}
+.book-chip-row li {
+  width: max-content; padding: .65em 1em; border: 1px solid #c4cfc1;
+  border-radius: 100px; background: #f5f7ef; font-size: clamp(14px, 1.15vw, 18px);
+}
+@media (max-width: 540px) {
+  .book-fan-wide { display: none; }
+  .book-fan-narrow { display: block; height: 110px; }
+  .book-chip-row li { padding-inline: .8em; }
+  /* The first, third and fifth paths terminate at 60% of the 110px fan. */
+  .book-chip-row li:nth-child(odd) { margin-top: -44px; }
+}
+.book-phone-branch, .book-phone-elbow, .book-mobile-wires, .book-mobile-merge, .book-mobile-stem { display: none; }
+@media (max-width: 840px) {
+  .book-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 38px auto; }
+  .book-input-slot:nth-child(3), .book-input-slot:nth-child(4) { grid-row: 3; }
+  .book-input-slot:nth-child(3) { grid-column: 1; }
+  .book-input-slot:nth-child(4) { grid-column: 2; }
+  .book-input { padding: 20px 10px; }
+  .book-input p { font-size: 13px; }
+  .book-mobile-wires, .book-mobile-merge, .book-mobile-stem { display: block; }
+  .book-mobile-merge, .book-mobile-stem { grid-column: 1 / -1; height: 100%; pointer-events: none; }
+  .book-mobile-merge { grid-row: 2; }
+  .book-mobile-stem { grid-row: 3; }
+  /* Keep each completed segment filled while the next segment draws. */
+  .book-mobile-merge { --draw-end: 16; }
+  .book-mobile-stem { --draw-start: 16; --draw-end: 44; }
+  .book-mobile-wires g:nth-child(2) { --draw-start: 44; }
+  .book-desktop-wires { display: none; }
+}
+@media (max-width: 600px) {
+  .book-flow { padding: 40px 14px 56px; }
+  .book-inputs { display: flex; flex-direction: column; }
+  .book-input-slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+  }
+  .book-input {
+    margin: 8px 0;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .book-input p { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+  .book-mobile-merge, .book-mobile-stem, .book-mobile-wires { display: none; }
+  .book-phone-branch { display: block; width: 40px; height: 100%; }
+  .book-input-slot:nth-child(1) { --draw-end: 10; }
+  .book-input-slot:nth-child(2) { --draw-start: 10; --draw-end: 20; }
+  .book-input-slot:nth-child(3) { --draw-start: 20; --draw-end: 30; }
+  .book-input-slot:nth-child(4) { --draw-start: 30; --draw-end: 40; }
+  /* From the rail 8px inside the right edge, turn back to the centered badge. */
+  .book-phone-elbow {
+    display: block;
+    width: calc(50% - 8px);
+    height: 84px;
+    margin-left: 50%;
+    --draw-start: 40;
+  }
+  .book-phone-elbow .book-wire-reveal { stroke-width: 32; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-flow { animation: none; }
+  .book-wire-ink { display: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book-input { transition: background-color .2s, border-color .2s; }
+  .book-input:hover { background: #fffef8; border-color: #8da58e; }
+}
+.book-timeline { margin-top: 24px; border-top: 1px solid #b9c8b8; }
+.book-timeline summary { width: fit-content; padding-block: 14px; cursor: pointer; color: #29543b; font-weight: 500; }
+.book-timeline ol { padding-left: 16px; border-left: 2px solid #b9c8b8; }
+.book-timeline li + li { margin-top: 14px; }
+.book-timeline li p { color: var(--forest); }

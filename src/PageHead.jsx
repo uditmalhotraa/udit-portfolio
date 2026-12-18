@@ -55,6 +55,8 @@ function entityGraph(page) {
         ...siteEntity("author-photo"),
         contentUrl: origin + authorPhoto.path,
         caption: authorPhoto.alt,
+        width: authorPhoto.width,
+        height: authorPhoto.height,
       },
     );
   }
@@ -67,7 +69,8 @@ export default function PageHead({ page }) {
   return <>
     <title>{page.title}</title>
     <meta name="description" content={page.description} />
-    {page.path === missingPage.path ? <meta name="robots" content="noindex" /> : <>
+    {page.noindex && <meta name="robots" content="noindex" />}
+    {page.path !== missingPage.path && <>
       <link rel="canonical" href={url} />
       <meta property="og:site_name" content="Udit Malhotra" />
       <meta property="og:type" content="website" />
@@ -80,6 +83,7 @@ export default function PageHead({ page }) {
       <meta name="twitter:description" content={page.description} />
       {home && <>
         <meta property="og:image" content={origin + authorPhoto.path} />
+        <meta property="og:image:type" content="image/webp" />
         <meta property="og:image:alt" content={authorPhoto.alt} />
         <meta property="og:image:width" content={String(authorPhoto.width)} />
         <meta property="og:image:height" content={String(authorPhoto.height)} />
@@ -95,4 +99,5 @@ export default function PageHead({ page }) {
 
 PageHead.propTypes = { page: PropTypes.shape({
   path: PropTypes.string.isRequired, title: PropTypes.string.isRequired, description: PropTypes.string.isRequired,
+  noindex: PropTypes.bool,
 }).isRequired };
