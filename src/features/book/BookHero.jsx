@@ -1,3 +1,4 @@
+import { CartridgeIcon } from "../../components/icons/CartridgeIcon";
 import { authorPhoto } from "../../data/pages.js";
 import PropTypes from "prop-types";
 import { useRef } from "react";
@@ -71,8 +72,8 @@ export const BookHero = ({ title, tagline }) => {
           <h1 id="book-title" data-hero-title>{title}</h1>
           <p data-hero-tagline>{tagline}</p>
           <div className="book-actions">
-            <a className="book-primary" href="#book-heading">Get the book <span className="book-profile" aria-hidden="true"><span className="book-cta-arrow">↗</span></span></a>
-            <a className="book-secondary" href="#inside-the-novel">Inside the novel <span aria-hidden="true">↓</span></a>
+            <a className="book-primary" href="#book-heading">Get the book <span className="book-profile" aria-hidden="true"><CartridgeIcon /></span></a>
+            <a className="book-secondary" href="#inside-the-novel">Inside the novel <CartridgeIcon /></a>
           </div>
           <p className="book-availability">Available in paperback and eBook.</p>
         </div>

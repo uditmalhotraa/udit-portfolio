@@ -340,12 +340,12 @@ test("the mobile purchase link responds to touch and clears feedback when a swip
   await expect(buy).toHaveCSS("transform", "none");
 });
 
-test("storefront arrow has an inset and purchase icons keep their light ink on hover", async ({ page }) => {
+test("storefront cartridge has an inset and purchase icons keep their light ink on hover", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("combobox")).toHaveCSS("width", "76px");
-  expect(await page.locator(".book-storefront").evaluate(node =>
-    getComputedStyle(node, "::after").right)).toBe("15px");
+  await expect(page.locator(".book-storefront .book-cartridge")).toHaveCSS("right", "10px");
+  await expect(page.locator(".book-cartridge")).toHaveCount(3);
   for (const offer of await page.locator(".book-buy").all()) {
     await offer.hover();
     await expect(offer).toHaveCSS("background-color", "rgb(28, 65, 46)");

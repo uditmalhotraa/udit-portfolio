@@ -1,3 +1,4 @@
+import { CartridgeIcon } from "../../components/icons/CartridgeIcon";
 import PropTypes from "prop-types";
 import { AuthorBrand } from "../../components/AuthorBrand";
 
@@ -16,6 +17,7 @@ export function BookHeader({ storefront, onChange }) {
         <option value="IN">IN</option>
         <option value="US">US</option>
       </select>
+      <CartridgeIcon />
     </div>
     <button className="book-menu-toggle" popoverTarget="book-menu" aria-label="Open navigation">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
